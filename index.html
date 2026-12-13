@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>도장 메이커 — 누구나 무료로 도장 이미지 만들기</title>
 <meta name="description" content="개인·교회 도장을 누구나 무료로 만듭니다. 빨강만, 로그인·비번 없음. 한글 이름과 한자를 적으면 여러 샘플이 나오고, 고른 도장을 PNG·JPG로 바로 내려받습니다.">
-<meta name="theme-color" content="#1e3a5f">
+<meta name="theme-color" content="#FAF6EF">
 <meta property="og:title" content="도장 메이커 — 누구나 무료로 도장 만들기">
 <meta property="og:description" content="이름만 적으면 세로 타원·원형·네모 도장 15개를 무료로 만듭니다. 로그인 없음, PNG 투명 배경.">
 <meta property="og:type" content="website">
@@ -27,79 +27,126 @@
 @font-face{font-family:'Sunchon';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/SuncheonB.woff') format('woff');font-weight:700;font-display:swap}
 @font-face{font-family:'KccAnjunggeun';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/KCCAhnjunggeun.woff2') format('woff2');font-weight:normal;font-display:swap}
 
+:root{
+  --paper:#FAF6EF; --surface:#FFFFFF; --ink:#211915; --sub:#857468;
+  --red:#C1272D; --red-deep:#9E1B22; --red-soft:#FBEDED; --line:#E9DECF;
+  --ease:cubic-bezier(.22,1,.36,1); --pop:cubic-bezier(.34,1.56,.64,1);
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:#f4f1e8;color:#1e3a5f;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
-header{background:linear-gradient(135deg,#16283f 0%,#1e3a5f 55%,#2a4a73 100%);color:#fff;padding:44px 20px 36px;text-align:center}
-header::after{content:"";display:block;height:6px;background:linear-gradient(90deg,#f0b429,#f5d67a,#f0b429);margin:28px -20px -36px}
-.badge{display:inline-block;border:1px solid #f0b429;color:#f5d67a;border-radius:999px;padding:4px 14px;font-size:13px;margin-bottom:14px}
-h1{font-size:clamp(30px,7vw,48px);line-height:1.15}
-h1 span{color:#f0b429}
-.sub{margin-top:12px;color:#dbe4f0;font-size:16px}
-.wrap{max-width:1060px;margin:0 auto;padding:26px 18px 60px}
-.card{background:#fff;border:1px solid #e3ddc9;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(30,58,95,.07);margin-bottom:20px}
-.card h2{font-size:20px;margin-bottom:12px;padding-left:12px;border-left:5px solid #f0b429}
-.card p{font-size:15px;color:#4a5a70}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.tabs button{border:1.5px solid #1e3a5f;background:transparent;color:#1e3a5f;padding:10px 18px;border-radius:999px;font-size:15px;cursor:pointer;font-weight:800}
-.tabs button.on{background:#1e3a5f;color:#fff}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
-.pills button{border:1.5px solid #d9d2bf;background:#fff;color:#1e3a5f;padding:9px 16px;border-radius:999px;font-size:14px;cursor:pointer;font-weight:800}
-.pills button.on{border-color:#bd1b1b;color:#bd1b1b;background:#fff5f5}
-label{display:block;font-weight:800;font-size:15px;margin:14px 0 6px}
-input,select{width:100%;padding:13px 16px;border-radius:12px;border:2px solid #d9d2bf;font-size:16px;background:#fff;outline:none}
-input:focus,select:focus{border-color:#f0b429}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:#fff}
+
+/* ---------- 히어로 ---------- */
+header{position:relative;overflow:hidden;max-width:1060px;margin:0 auto;padding:26px 22px 8px}
+header .glow{position:absolute;border-radius:50%;pointer-events:none}
+header .glow.a{width:380px;height:380px;right:-130px;top:-170px;background:radial-gradient(circle,rgba(193,39,45,.14),rgba(193,39,45,0) 68%)}
+.appbox-back{position:relative;z-index:2;display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);color:var(--red-deep);border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;font-size:15px;font-weight:800;text-decoration:none;transition:transform .2s var(--ease),border-color .2s,box-shadow .2s}
+.appbox-back:hover{border-color:var(--red);box-shadow:0 8px 24px rgba(193,39,45,.15);transform:translateY(-1px)}
+.appbox-back:active{transform:scale(.97)}
+.hero-eyebrow{position:relative;z-index:2;margin-top:48px;font-size:12px;font-weight:800;letter-spacing:.32em;color:var(--red)}
+h1{position:relative;z-index:2;font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(52px,13vw,92px);line-height:1.08;letter-spacing:-.02em;margin-top:10px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+h1 .stamp-mark{display:inline-flex;align-items:center;justify-content:center;width:.92em;height:.92em;background:var(--red);color:#fff;font-size:.62em;font-weight:900;border-radius:.16em;box-shadow:0 14px 34px rgba(193,39,45,.35);animation:stampin .8s var(--pop) .35s both;transform-origin:center}
+@keyframes stampin{0%{opacity:0;transform:scale(2.1) rotate(-14deg)}55%{opacity:1;transform:scale(.92) rotate(3deg)}75%{transform:scale(1.05) rotate(-2deg)}100%{opacity:1;transform:scale(1) rotate(-3deg)}}
+.badge{position:relative;z-index:2;display:inline-block;margin-top:22px;background:var(--ink);color:#FFE9E4;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700}
+.sub{position:relative;z-index:2;margin-top:16px;color:var(--sub);font-size:17px;line-height:1.65}
+.rise{animation:rise .7s var(--ease) both}
+.rise.d1{animation-delay:.07s}.rise.d2{animation-delay:.14s}.rise.d3{animation-delay:.21s}.rise.d4{animation-delay:.28s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ---------- 본문 ---------- */
+.wrap{max-width:1060px;margin:0 auto;padding:30px 18px 40px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:28px;padding:30px 26px;margin-bottom:22px;animation:rise .65s var(--ease) both}
+.wrap .card:nth-of-type(2){animation-delay:.08s}
+.card h2{font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(23px,5vw,30px);letter-spacing:-.01em;margin-bottom:18px}
+.card h2::after{content:"";display:block;width:44px;height:5px;border-radius:99px;background:var(--red);margin-top:10px}
+.card p{font-size:16px;color:#55463C;line-height:1.75}
+.tabs{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:8px}
+.tabs button{border:1.5px solid var(--line);background:#fff;color:var(--sub);padding:13px 24px;border-radius:999px;font-size:16px;cursor:pointer;font-weight:800;font-family:inherit;transition:all .22s var(--ease)}
+.tabs button:hover{border-color:var(--red);color:var(--red-deep)}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff;transform:scale(1.03)}
+.tabs button:active{transform:scale(.96)}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin:8px 0 6px}
+.pills button{border:1.5px solid var(--line);background:#fff;color:var(--sub);padding:11px 19px;border-radius:999px;font-size:15px;cursor:pointer;font-weight:800;font-family:inherit;transition:all .22s var(--ease)}
+.pills button:hover{border-color:var(--red);color:var(--red-deep);transform:translateY(-1px)}
+.pills button.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 8px 20px rgba(193,39,45,.28)}
+.pills button:active{transform:scale(.95)}
+label{display:block;font-weight:800;font-size:16px;margin:20px 0 8px}
+input,select{width:100%;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line);font-size:17px;font-family:inherit;background:#FFFCF7;outline:none;color:var(--ink);transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus,select:focus{border-color:var(--red);background:#fff;box-shadow:0 0 0 4px rgba(193,39,45,.13)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:600px){.row{grid-template-columns:1fr}}
-.make{display:block;width:100%;margin-top:18px;background:#f0b429;color:#1e3a5f;border:none;padding:16px;border-radius:14px;font-size:18px;font-weight:900;cursor:pointer;transition:all 0.2s}
-.make:hover{background:#1e3a5f;color:#fff}
-.make:disabled{opacity:0.7;cursor:wait}
-.hint{font-size:13px;color:#7a8798;margin-top:8px}
-.set-title{font-size:18px;font-weight:900;margin:20px 4px 12px;padding-left:12px;border-left:5px solid #1e3a5f}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px}
+.make{display:block;width:100%;margin-top:26px;background:var(--red);color:#fff;border:none;padding:20px;border-radius:999px;font-size:20px;font-weight:900;font-family:inherit;cursor:pointer;box-shadow:0 16px 36px rgba(193,39,45,.32);transition:transform .22s var(--ease),box-shadow .22s,background .22s}
+.make:hover{background:var(--red-deep);transform:translateY(-2px);box-shadow:0 20px 44px rgba(193,39,45,.38)}
+.make:active{transform:scale(.98)}
+.make:disabled{opacity:.65;cursor:wait;transform:none}
+.hint{font-size:14px;color:var(--sub);margin-top:9px;line-height:1.7}
+.font-credit{max-width:1060px;margin:0 4px 22px;font-size:13px;color:#A08B7A;line-height:1.7}
+.set-title{font-family:'Noto Serif KR',serif;font-size:23px;font-weight:900;margin:26px 4px 14px;display:flex;align-items:center;gap:12px}
+.set-title::after{content:"";flex:1;height:1.5px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
-.sample{background:#fff;border:2px solid #e3ddc9;border-radius:16px;padding:14px;text-align:center;cursor:pointer;transition:transform 0.15s, border-color 0.15s}
-.sample:hover{transform:translateY(-2px);border-color:#1e3a5f;box-shadow:0 8px 20px rgba(30,58,95,.12)}
-.pills button{transition:all .15s}
-.pills button.on{box-shadow:0 0 0 3px rgba(189,27,27,.12)}
-.sample .lab{letter-spacing:-.2px}
-.sample.sel{border-color:#1e3a5f;box-shadow:0 0 0 3px #f0b429}
-.sample canvas{width:100%;height:auto;display:block;background:#fff;border-radius:10px}
-.sample .lab{font-size:14px;font-weight:800;margin-top:10px;line-height:1.4}
-.sample .sub2{font-size:12px;color:#7a8798;white-space:nowrap}
-.sample button{margin-top:10px;width:100%;border:none;background:#1e3a5f;color:#fff;padding:9px;border-radius:10px;font-weight:800;cursor:pointer}
+.sample{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:16px;text-align:center;cursor:pointer;transition:transform .25s var(--ease),border-color .25s,box-shadow .25s;animation:rise .55s var(--ease) both}
+.grid .sample:nth-child(2){animation-delay:.04s}.grid .sample:nth-child(3){animation-delay:.08s}
+.grid .sample:nth-child(4){animation-delay:.12s}.grid .sample:nth-child(5){animation-delay:.16s}
+.grid .sample:nth-child(n+6){animation-delay:.2s}
+.sample:hover{transform:translateY(-4px) rotate(-.4deg);border-color:var(--red);box-shadow:0 18px 40px rgba(158,27,34,.15)}
+.sample:active{transform:scale(.97)}
+.sample.sel{border-color:var(--red);box-shadow:0 0 0 3px rgba(193,39,45,.35),0 16px 36px rgba(158,27,34,.16);animation:stampin .5s var(--pop) both}
+.sample canvas{width:100%;height:auto;display:block;background:#fff;border-radius:12px}
+.sample .lab{font-size:15px;font-weight:800;margin-top:12px;line-height:1.4;letter-spacing:-.2px}
+.sample .sub2{font-size:12px;color:var(--sub);white-space:nowrap}
+.sample button{margin-top:12px;width:100%;border:none;background:var(--ink);color:#fff;padding:12px;border-radius:999px;font-weight:800;font-family:inherit;font-size:15px;cursor:pointer;transition:all .2s var(--ease)}
+.sample button:hover{background:var(--red)}
+.sample button:active{transform:scale(.96)}
 .dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.dl button{border:none;padding:13px 18px;border-radius:12px;font-weight:900;cursor:pointer;font-size:15px}
-.dl .png{background:#bd1b1b;color:#fff}
-.dl .jpg{background:#1e3a5f;color:#fff}
-.note{background:#fff;border-left:5px solid #f0b429;border-radius:12px;padding:16px 18px;font-size:14px;margin-top:20px}
-footer{text-align:center;padding:26px 16px 60px;color:#7a8798;font-size:14px}
-footer b{color:#1e3a5f}
+.dl button{border:none;padding:15px 22px;border-radius:999px;font-weight:900;font-family:inherit;cursor:pointer;font-size:16px;transition:transform .2s var(--ease),box-shadow .2s}
+.dl button:hover{transform:translateY(-2px)}
+.dl button:active{transform:scale(.96)}
+.dl .png{background:var(--red);color:#fff;box-shadow:0 12px 28px rgba(193,39,45,.3)}
+.dl .jpg{background:var(--ink);color:#fff}
+.note{background:var(--red-soft);border:1.5px solid #F3D2D2;border-radius:20px;padding:20px 22px;font-size:15px;margin-top:22px;line-height:1.8;color:#5A3535}
+footer{text-align:center;padding:26px 16px 16px;color:var(--sub);font-size:14px;line-height:1.8}
+footer b{color:var(--ink)}
+.appbox-bottom{text-align:center;padding:8px 16px 48px}
 
-/* 모달 및 플로팅 버튼 스타일 */
-.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(30,58,95,0.75);backdrop-filter:blur(3px);z-index:9999;display:flex;justify-content:center;align-items:center;padding:20px}
-.modal-content{background:#fff;width:100%;max-width:400px;max-height:90vh;overflow-y:auto;border-radius:20px;padding:24px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,0.25);animation:popUp 0.3s cubic-bezier(0.175,0.885,0.32,1.275)}
-@keyframes popUp{from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
-.modal-close{position:absolute;top:14px;right:18px;background:none;border:none;font-size:28px;color:#7a8798;cursor:pointer;line-height:1}
-.modal-preview-wrap{background:#f4f1e8;padding:24px;border-radius:16px;display:flex;justify-content:center;margin-bottom:16px}
-.modal-preview-wrap canvas{width:220px;max-width:100%;height:auto;background:#fff;border:1px solid #e3ddc9;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.05)}
-.modal-info-text{font-weight:800;text-align:center;margin-bottom:4px;font-size:15px}
+/* ---------- 모달 · 플로팅 ---------- */
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(33,25,21,.62);backdrop-filter:blur(8px);z-index:9999;display:flex;justify-content:center;align-items:center;padding:20px}
+.modal-content{background:#FFFCF7;width:100%;max-width:420px;max-height:90vh;overflow-y:auto;border-radius:30px;padding:28px;position:relative;box-shadow:0 34px 90px rgba(0,0,0,.35);animation:popUp .45s var(--pop)}
+@keyframes popUp{from{transform:scale(.88) translateY(18px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.modal-close{position:absolute;top:14px;right:18px;background:none;border:none;font-size:30px;color:var(--sub);cursor:pointer;line-height:1;transition:color .2s,transform .2s}
+.modal-close:hover{color:var(--red);transform:rotate(90deg)}
+.modal-content h2{font-family:'Noto Serif KR',serif;font-weight:900;font-size:24px;margin-bottom:18px}
+.modal-content h2::after{content:"";display:block;width:40px;height:5px;border-radius:99px;background:var(--red);margin-top:9px}
+.modal-preview-wrap{background:var(--paper);border:1.5px dashed #E3D2BC;padding:26px;border-radius:22px;display:flex;justify-content:center;margin-bottom:16px}
+.modal-preview-wrap canvas{width:220px;max-width:100%;height:auto;background:#fff;border-radius:14px;box-shadow:0 10px 28px rgba(158,27,34,.14);animation:stampin .55s var(--pop) .08s both}
+.modal-info-text{font-weight:800;text-align:center;margin-bottom:4px;font-size:16px}
 .modal-dl-wrap{display:flex;flex-direction:column;gap:10px;margin-top:20px}
 .modal-dl-wrap button{width:100%}
-.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(30,58,95,0.3);border-top-color:#1e3a5f;border-radius:50%;animation:spin 0.8s linear infinite;vertical-align:middle;margin-left:8px}
+.spinner{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(193,39,45,.25);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-left:8px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.fab-wrap{position:fixed;bottom:20px;right:20px;z-index:900;display:flex;gap:8px}
-.fab-wrap button{border:none;padding:12px 16px;border-radius:999px;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.2);font-size:14px}
-.fab-top{background:#1e3a5f;color:#fff}
-.fab-remake{background:#f0b429;color:#1e3a5f}
+.fab-wrap{position:fixed;bottom:20px;right:20px;z-index:900;display:flex;gap:9px}
+.fab-wrap button{border:none;padding:14px 20px;border-radius:999px;font-weight:900;font-family:inherit;cursor:pointer;font-size:15px;transition:transform .2s var(--ease),box-shadow .2s}
+.fab-wrap button:hover{transform:translateY(-2px)}
+.fab-wrap button:active{transform:scale(.95)}
+.fab-top{background:rgba(33,25,21,.88);backdrop-filter:blur(10px);color:#fff;box-shadow:0 12px 30px rgba(33,25,21,.3)}
+.fab-remake{background:var(--red);color:#fff;box-shadow:0 12px 30px rgba(193,39,45,.38)}
+@media(max-width:600px){.card{padding:24px 20px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
 <header>
-<div style="text-align:center;padding:16px 16px 4px"><a href="https://pastor-app-box.vercel.app" style="display:inline-block;background:#1e3a5f;color:#f5d67a;border:2px solid #f0b429;border-radius:999px;padding:12px 22px;font-size:16px;font-weight:800;text-decoration:none">목회 앱박스로 돌아가기 (클릭해주세요)</a></div>
-  <div class="badge">누구나 무료 · 로그인 없음</div>
-  <h1>도장 <span>메이커</span></h1>
-  <p class="sub">이름만 적으면 여러 도장 샘플이 나옵니다.<br>빨강만 · 로그인 없음 · 누구나 무료로 바로 내려받으세요.</p>
+<span class="glow a"></span>
+<a class="appbox-back" href="https://pastor-app-box.vercel.app">← 목회 앱박스로 돌아가기 (클릭해주세요)</a>
+<p class="hero-eyebrow rise d1">무료 도장 제작소</p>
+<h1 class="rise d2">도장 메이커<span class="stamp-mark" aria-hidden="true">印</span></h1>
+<div><span class="badge rise d3">누구나 무료 · 로그인 없음</span></div>
+<p class="sub rise d4">이름만 적으면 여러 도장 샘플이 나옵니다.<br>빨강만 · 로그인 없음 · 누구나 무료로 바로 내려받으세요.</p>
 </header>
 <main class="wrap">
   <section class="card">
@@ -171,7 +218,7 @@ footer b{color:#1e3a5f}
     <button class="make" id="makeBtn">샘플 만들기 →</button>
   </section>
   
-  <p class="hint" style="margin-bottom:16px">글씨체 출처: 조선일보 조선궁서체, 한국저작권위원회 KCC은영체·KCC안중근체(출처 표시), EBS 훈민정음·훈민정음새론체, 순천시청 순천체(출처 표시), 구글 본명조·나눔손글씨 등 오픈 라이선스 웹폰트 사용.</p>
+  <p class="font-credit">글씨체 출처: 조선일보 조선궁서체, 한국저작권위원회 KCC은영체·KCC안중근체(출처 표시), EBS 훈민정음·훈민정음새론체, 순천시청 순천체(출처 표시), 구글 본명조·나눔손글씨 등 오픈 라이선스 웹폰트 사용.</p>
   
   <section class="card">
     <h2>2. 샘플 고르기 (클릭하면 크게 봅니다)</h2>
@@ -193,13 +240,13 @@ footer b{color:#1e3a5f}
   <b>앱 문의) shs목사 · <span style="white-space:nowrap">ttd0732@hanmail.net</span> (<span style="white-space:nowrap">010-2658-5162</span>)</b><br>
   도장 메이커 · 누구나 무료
 </footer>
-<div style="text-align:center;padding:20px 16px 24px"><a href="https://pastor-app-box.vercel.app" style="display:inline-block;background:#1e3a5f;color:#f5d67a;border:2px solid #f0b429;border-radius:999px;padding:12px 22px;font-size:16px;font-weight:800;text-decoration:none">목회 앱박스로 돌아가기 (클릭해주세요)</a></div>
+<div class="appbox-bottom"><a class="appbox-back" href="https://pastor-app-box.vercel.app">← 목회 앱박스로 돌아가기 (클릭해주세요)</a></div>
 
 <!-- 모달 창 (스크립트보다 위에 위치하여 DOM 참조 에러 방지) -->
 <div id="modalOverlay" class="modal-overlay" style="display: none;">
   <div class="modal-content">
     <button class="modal-close" id="modalCloseBtn">&times;</button>
-    <h2 style="font-size:18px; margin-bottom:16px; padding-left:10px; border-left:5px solid #f0b429;">도장 내려받기</h2>
+    <h2>도장 내려받기</h2>
     <div class="modal-preview-wrap">
       <canvas id="modalPreview" width="512" height="512"></canvas>
     </div>
@@ -211,12 +258,12 @@ footer b{color:#1e3a5f}
         <button class="jpg" id="modalDlJpg">JPG 저장 (흰배경)</button>
       </div>
       <div class="dl" style="margin-top:0;">
-        <button class="jpg" id="modalShareBtn" style="background:#f0b429; color:#1e3a5f; width:100%;">카톡으로 링크 공유하기</button>
+        <button class="jpg" id="modalShareBtn" style="background:#211915; color:#fff; width:100%;">카톡으로 링크 공유하기</button>
       </div>
-      <div id="modalDlFallback" style="display:none;margin-top:10px;background:#fff5f5;padding:12px;border-radius:12px;border:1px solid #f5c2c2">
-        <p class="hint" style="color:#bd1b1b;font-weight:800;margin-top:0;margin-bottom:8px">📱 카톡 브라우저 등에서 파일 다운로드가 안 될 때:</p>
+      <div id="modalDlFallback" style="display:none;margin-top:10px;background:#FBEDED;padding:14px;border-radius:16px;border:1.5px solid #F3D2D2">
+        <p class="hint" style="color:#C1272D;font-weight:800;margin-top:0;margin-bottom:8px">📱 카톡 브라우저 등에서 파일 다운로드가 안 될 때:</p>
         <p class="hint" style="margin-top:0;margin-bottom:8px">아래 도장 이미지를 <b>손가락으로 꾹(길게) 눌러 ‘내 폰에 저장(이미지 저장)’</b>을 선택하세요.</p>
-        <img id="modalDlImg" style="max-width:100%;background:#fff;border:1px solid #e3ddc9;border-radius:12px;display:block;margin:0 auto">
+        <img id="modalDlImg" style="max-width:100%;background:#fff;border:1.5px solid #E9DECF;border-radius:14px;display:block;margin:0 auto">
       </div>
     </div>
   </div>
